@@ -51,3 +51,42 @@ Hashtags
 | `--hooks` | Number of hooks to generate, 1-10 (default: `5`) |
 
 Run `python ugc_content_generator.py --help` for full details.
+
+
+## Video generation
+
+`ugc_video_generator.py` creates a ready-to-post vertical UGC video using
+Python's standard library and [ffmpeg](https://ffmpeg.org/download.html).
+Install ffmpeg and make sure the `ffmpeg` command is available on your
+`PATH`, then run:
+
+```bash
+python ugc_video_generator.py \
+    --product "Glow Serum" \
+    --pain "Dull, tired-looking skin" \
+    --benefit "Brighter skin in 14 days" \
+    --out glow-serum.mp4
+```
+
+The output is a 1080x1920 (9:16) MP4 at 30 fps with bold, centred text
+and four scenes:
+
+1. **Hook** - "STOP SCROLLING!" with the product name
+2. **Problem** - the customer pain point from `--pain`
+3. **Solution** - the product and benefit from `--benefit`
+4. **CTA** - a call to action (customise it with `--cta`)
+
+### Video options
+
+| Option | Description |
+| --- | --- |
+| `--product` | Product name (required) |
+| `--pain` | Customer pain point (required) |
+| `--benefit` | Main product benefit (required) |
+| `--out` | Output MP4 path (default: `ugc_video.mp4`) |
+| `--cta` | Final-scene call to action |
+| `--scene-duration` | Seconds per scene (default: `3`) |
+| `--font` | Path to a bold `.ttf` or `.otf` font (auto-detected by default) |
+| `--font-size` | Bold text size in pixels (default: `72`) |
+
+Run `python ugc_video_generator.py --help` for full details.
